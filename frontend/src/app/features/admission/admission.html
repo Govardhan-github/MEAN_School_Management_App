@@ -1,0 +1,677 @@
+<section class="container my-5">
+  <h2 class="text-center mb-4">Admission Form</h2>
+
+  <form [formGroup]="admissionForm" class="my-4">
+
+    <!-- ================= STUDENT DETAILS ================= -->
+    <div class="card mb-4" formGroupName="studentDetails">
+      <div class="card-header background">
+        Student Details
+      </div>
+
+      <div class="card-body">
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-control" formControlName="studentName" placeholder="Enter full name" />
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Date of Birth *</label>
+            <input type="date" class="form-control" formControlName="dob" />
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label d-block">Gender *</label>
+
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" formControlName="gender" value="Male" id="male" />
+              <label class="form-check-label" for="male">Male</label>
+            </div>
+
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" formControlName="gender" value="Female" id="female" />
+              <label class="form-check-label" for="female">Female</label>
+            </div>
+
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" formControlName="gender" value="Other" id="other" />
+              <label class="form-check-label" for="other">Other</label>
+            </div>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Age *</label>
+            <input type="number" class="form-control" formControlName="age" placeholder="Age" />
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Blood Group</label>
+            <input type="text" class="form-control" formControlName="bloodGroup" placeholder="A+" />
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Religion</label>
+            <input type="text" class="form-control" formControlName="religion" placeholder="Religion" />
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Caste Category</label>
+
+            <select class="form-select" formControlName="casteCategory">
+              <option value="">Select</option>
+              <option value="General">General</option>
+              <option value="SC">SC</option>
+              <option value="ST">ST</option>
+              <option value="OBC">OBC</option>
+              <option value="Others">Others</option>
+            </select>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Nationality</label>
+            <input type="text" class="form-control" formControlName="nationality" placeholder="Nationality" />
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Mother Tongue</label>
+            <input type="text" class="form-control" formControlName="motherTongue" placeholder="Mother tongue" />
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Aadhaar Number</label>
+            <input type="text" class="form-control" formControlName="aadhar" placeholder="Aadhaar Number" />
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ADMISSION DETAILS ================= -->
+    <div class="card mb-4" formGroupName="admissionDetails">
+
+      <div class="card-header background">
+        Admission Details
+      </div>
+
+      <div class="card-body">
+        <div class="row g-3">
+
+          <div class="col-md-4">
+            <label class="form-label">Admission For Class</label>
+
+            <select class="form-select" formControlName="admissionClass">
+              <option value="">Select Class</option>
+              <option value="Nursery">Nursery</option>
+              <option value="LKG">LKG</option>
+              <option value="UKG">UKG</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Academic Year</label>
+
+            <input type="text" class="form-control" formControlName="academicYear" placeholder="2025-2026" />
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Previous School Name</label>
+
+            <input type="text" class="form-control" formControlName="pervSchool" placeholder="Previous school" />
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">
+              Reason for Leaving Previous School
+            </label>
+
+            <textarea rows="3" class="form-control" formControlName="reasonLeaving" placeholder="Reason"></textarea>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PARENT DETAILS ================= -->
+    <div class="card mb-4">
+
+      <div class="card-header background">
+        Parent / Guardian Details
+      </div>
+
+      <div class="card-body">
+
+        <!-- FATHER -->
+        <div formGroupName="father">
+
+          <h5 class="mb-3">Father's Information</h5>
+
+          <div class="row g-3">
+
+            <div class="col-md-4">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" formControlName="name" />
+            </div>
+
+            <div class="col-md-2">
+              <label class="form-label">Qualification</label>
+              <input type="text" class="form-control" formControlName="qualification" />
+            </div>
+
+            <div class="col-md-2">
+              <label class="form-label">Occupation</label>
+              <input type="text" class="form-control" formControlName="occupation" />
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Office Address</label>
+              <input type="text" class="form-control" formControlName="office" />
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Contact</label>
+              <input type="text" class="form-control" formControlName="contact" />
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" formControlName="email" />
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Aadhaar</label>
+              <input type="text" class="form-control" formControlName="aadhar" />
+            </div>
+
+          </div>
+        </div>
+
+        <hr class="my-4">
+
+        <!-- MOTHER -->
+        <div formGroupName="mother">
+
+          <h5 class="mb-3">Mother's Information</h5>
+
+          <div class="row g-3">
+
+            <div class="col-md-4">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" formControlName="name" />
+            </div>
+
+            <div class="col-md-2">
+              <label class="form-label">Qualification</label>
+              <input type="text" class="form-control" formControlName="qualification" />
+            </div>
+
+            <div class="col-md-2">
+              <label class="form-label">Occupation</label>
+              <input type="text" class="form-control" formControlName="occupation" />
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Office Address</label>
+              <input type="text" class="form-control" formControlName="office" />
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Contact</label>
+              <input type="text" class="form-control" formControlName="contact" />
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" formControlName="email" />
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Aadhaar</label>
+              <input type="text" class="form-control" formControlName="aadhar" />
+            </div>
+
+          </div>
+        </div>
+
+        <hr class="my-4">
+
+        <!-- GUARDIAN -->
+        <div formGroupName="guardian">
+
+          <h5 class="mb-3">Guardian Information</h5>
+
+          <div class="row g-3">
+
+            <div class="col-md-4">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" formControlName="name" />
+            </div>
+
+            <div class="col-md-2">
+              <label class="form-label">Relationship</label>
+              <input type="text" class="form-control" formControlName="relation" />
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Contact</label>
+              <input type="text" class="form-control" formControlName="contact" />
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Address</label>
+              <input type="text" class="form-control" formControlName="address" />
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= ADDRESS DETAILS ================= -->
+    <div class="card mb-4" formGroupName="addressDetails">
+
+      <div class="card-header background">
+        Address Details
+      </div>
+
+      <div class="card-body">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label">Present Address</label>
+
+            <textarea rows="3" class="form-control" formControlName="presentAddress"></textarea>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Permanent Address</label>
+
+            <textarea rows="3" class="form-control" formControlName="permanentAddress"></textarea>
+
+            <div class="form-check mt-2">
+              <input (change)="copyAddress($event)" type="checkbox" class="form-check-input" id="sameAddress" />
+              <label for="sameAddress" class="form-check-label">Same as Permanent address</label>
+            </div>
+          </div>
+
+
+          <div class="col-md-4">
+            <label class="form-label">
+              Emergency Contact Number
+            </label>
+
+            <input type="text" class="form-control" formControlName="emergencyContact" />
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">
+              Alternative Contact Number
+            </label>
+
+            <input type="text" class="form-control" formControlName="altContact" />
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= DOCUMENTS ================= -->
+    <div class="card mb-4" formGroupName="document">
+
+      <div class="card-header background">
+        Documents Upload
+      </div>
+
+      <div class="card-body">
+
+        <div class="mb-3">
+          <label class="form-label">
+            Student Photo
+          </label>
+
+          <input (change)="onImageSelect($event)" type="file" class="form-control" formControlName="studentPhoto"
+            accept="image/*" />
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= DECLARATION ================= -->
+    <div class="card mb-4" formGroupName="declaration">
+
+      <div class="card-header background">
+        Declaration
+      </div>
+
+      <div class="card-body">
+
+        <div class="form-check mb-3">
+          <input type="checkbox" class="form-check-input" formControlName="agree" id="declaration" />
+
+          <label class="form-check-label" for="declaration">
+            I declare that the information provided is correct.
+          </label>
+        </div>
+
+        <div class="row align-items-center">
+
+          <div class="col-md-3">
+            <label class="form-label">Date</label>
+
+            <input type="date" class="form-control" formControlName="declarationDate" />
+          </div>
+
+          <div class="col-md-9 text-end mt-3 mt-md-0">
+            <button type="button" class="btn btn-primary px-4 background" [disabled]="!admissionForm.invalid"
+              (click)="generatePdfHandler()">
+              Generate PDF
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </form>
+  <div id="pdf" class="mb-5 p-3 bg-white" style="width: 210mm; min-height: 350mm;">
+    <section style="border: 4px dotted #0b1d51; border-radius: 10px; padding: 10px">
+      <div class="row" style="border-bottom: 20px solid #0b1d51">
+        <div class="col-2">
+          <img src="assets/images/logo.jpeg" class="rounded-circle" width="95" height="95" alt="" />
+        </div>
+        <div class="col-8 text-center">
+          <h1 class="fw-bold text m-0 p-0" style="font-size: 35px">
+            GOD GRACE SCHOOL
+          </h1>
+          <p class="m-0 p-0 fw-bold">
+            SALEMPUR DERVA, SALEMPUR, GOPALGANJ, BIHAR -841405
+          </p>
+          <p>
+            <span class="text-danger fw-bold">Mobile:</span> +91 8976543678, +91
+            8989543678
+            <span class="text-danger fw-bold">Email:</span>
+            godgraceschool&#64;gmail.com
+          </p>
+        </div>
+        <div class="col-2"></div>
+      </div>
+      <p class="text-decoration-underline fs-2 fw-bold text text-center">
+        -:ADMISSION FORM:-
+      </p>
+      <div class="row border border-dark m-1">
+        <div class="col-5">
+          <table width="100%">
+            <thead>
+              <tr>
+                <th width="40%">Student's Name:</th>
+                <th width="60%">{{admissionForm.get("studentDetails.studentName")}}</th>
+              </tr>
+              <tr>
+                <th width="40%">Date of Birth:</th>
+                <th width="60%">{{admissionForm.get("studentDetails.dob")}}</th>
+              </tr>
+              <tr>
+                <th width="40%">Gender:</th>
+                <th width="60%">{{admissionForm.get("studentDetails.gender")}}</th>
+              </tr>
+              <tr>
+                <th width="40%">Blood Group:</th>
+                <th width="60%">{{admissionForm.get("studentDetails.bloodGroup")}}</th>
+              </tr>
+              <tr>
+                <th width="40%">Religion:</th>
+                <th width="60%">{{admissionForm.get("studentDetails.religion")}}</th>
+              </tr>
+              <tr>
+                <th width="40%">Caste Category:</th>
+                <th width="60%">{{admissionForm.get("studentDetails.casteCategory")}}</th>
+              </tr>
+              <tr>
+                <th width="40%">Nationality:</th>
+                <th width="60%">{{admissionForm.get("studentDetails.nationality")}}</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+        <div class="col-5">
+          <table width="100%">
+            <thead>
+              <tr>s
+                <th width="40%">Mother Tongue:</th>
+                <th width="60%">{{admissionForm.get("studentDetails.motherTongue")}}</th>
+              </tr>
+              <tr>
+                <th width="40%">Aadhaar No:</th>
+                <th width="60%">{{admissionForm.get("studentDetails.aadhar")}}</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+        <div class="col-2 border border-dark">
+          <img [src]="admissionForm.get('document.studentPhoto')?.value" alt="" width="100%" height="100%" />
+        </div>
+      </div>
+      <div class="row border border-dark m-1">
+        <div class="col-5">
+          <table width="100%">
+            <thead>
+              <tr>
+                <th width="40%">Admission Class:</th>
+                <th width="60%">{{admissionForm.get("admissionDetails.admissionClass")}}</th>
+              </tr>
+              <tr>
+                <th width="40%">Academic Year:</th>
+                <th width="60%">{{admissionForm.get("admissionDetails.academicYear")}}</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+        <div class="col-7">
+          <table width="100%">
+            <thead>
+              <tr>
+                <th width="30%">Previous School:</th>
+                <th width="70%">{{admissionForm.get("admissionDetails.pervSchool")}}</th>
+              </tr>
+              <tr>
+                <th width="30%">Reason of Leaving:</th>
+                <th width="70%">
+                  {{admissionForm.get("admissionDetails.reasonLeaving")}}
+                </th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+      </div>
+      <div class="row border border-dark m-1">
+        <div class="col-5">
+          <table width="100%">
+            <thead>
+              <tr>
+                <th width="40%">Father's Name:</th>
+                <th width="60%">{{admissionForm.get("father.name")}}</th>
+              </tr>
+              <tr>
+                <th width="40%">Qualification:</th>
+                <th width="60%">{{admissionForm.get("father.qualification")}}</th>
+              </tr>
+              <tr>
+                <th width="40%">Contact No:</th>
+                <th width="60%">{{admissionForm.get("father.contact")}}</th>
+              </tr>
+              <tr>
+                <th width="40%">Aadhaar No:</th>
+                <th width="60%">{{admissionForm.get("father.aadhar")}}</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+        <div class="col-7">
+          <table width="100%">
+            <thead>
+              <tr>
+                <th width="30%">Occupation:</th>
+                <th width="70%">{{admissionForm.get("father.occupation")}}</th>
+              </tr>
+              <tr>
+                <th width="30%">Office:</th>
+                <th width="70%">{{admissionForm.get("father.office")}}</th>
+              </tr>
+              <tr>
+                <th width="30%">Email:</th>
+                <th width="70%">{{admissionForm.get("father.email")}}</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+      </div>
+      <div class="row border border-dark m-1">
+        <div class="col-5">
+          <table width="100%">
+            <thead>
+              <tr>
+                <th width="40%">Mother's Name:</th>
+                <th width="60%">{{admissionForm.get("mother.name")}}</th>
+              </tr>
+              <tr>
+                <th width="40%">Qualification:</th>
+                <th width="60%">{{admissionForm.get("mother.qualification")}}</th>
+              </tr>
+              <tr>
+                <th width="40%">Contact No:</th>
+                <th width="60%">{{admissionForm.get("mother.contact")}}</th>
+              </tr>
+              <tr>
+                <th width="40%">Aadhaar No:</th>
+                <th width="60%">{{admissionForm.get("mother.aadhar")}}</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+        <div class="col-7">
+          <table width="100%">
+            <thead>
+              <tr>
+                <th width="30%">Occupation:</th>
+                <th width="70%">{{admissionForm.get("mother.occupation")}}</th>
+              </tr>
+              <tr>
+                <th width="30%">Office:</th>
+                <th width="70%">{{admissionForm.get("mother.office")}}</th>
+              </tr>
+              <tr>
+                <th width="30%">Email:</th>
+                <th width="70%">{{admissionForm.get("mother.email")}}</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+      </div>
+      <div class="row border border-dark m-1">
+        <div class="col-5">
+          <table width="100%">
+            <thead>
+              <tr>
+                <th width="40%">Guardian Name:</th>
+                <th width="60%">{{admissionForm.get("guardian.name")}}</th>
+              </tr>
+              <tr>
+                <th width="40%">Relation:</th>
+                <th width="60%">{{admissionForm.get("guardian.relation")}}</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+        <div class="col-7">
+          <table width="100%">
+            <thead>
+              <tr>
+                <th width="30%">Contact No:</th>
+                <th width="70%">{{admissionForm.get("guardian.contact")}}</th>
+              </tr>
+              <tr>
+                <th width="30%">Address:</th>
+                <th width="70%">{{admissionForm.get("guardian.address")}}</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+      </div>
+      <div class="row border border-dark m-1">
+        <div class="col-5">
+          <table width="100%">
+            <thead>
+              <tr>
+                <th width="40%">Emergency Contact:</th>
+                <th width="60%">{{admissionForm.get("addressDetails.emergencyContact")}}</th>
+              </tr>
+              <tr>
+                <th width="40%">Alternative Contact:</th>
+                <th width="60%">{{admissionForm.get("addressDetails.altContact")}}</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+        <div class="col-7">
+          <table width="100%">
+            <thead>
+              <tr>
+                <th width="30%">Present Address:</th>
+                <th width="70%">{{admissionForm.get("addressDetails.presentAddress")}}</th>
+              </tr>
+              <tr>
+                <th width="30%">Permanent Address:</th>
+                <th width="70%">{{admissionForm.get("addressDetails.permanentAddress")}}</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+      </div>
+      <div class="row border border-dark m-1">
+        <h6 class="background py-1 fs-4 mb-3">Instructions for Submission:-</h6>
+        <div class="mx-1">
+          <p class="mb-2 fw-bold">
+            Attach the following documents with this form:
+          </p>
+          <ul class="mb-3">
+            <li>Birth Certificate (photocopy)</li>
+            <li>Aadhaar Card (child and parents)</li>
+            <li>Transfer Certificate (if applicable)</li>
+            <li>Recent passport-size photograph of the student</li>
+            <li>Caste Certificate (if applicable)</li>
+            <li>Medical Fitness Certificate (if required)</li>
+            <li>Address Proof (utility bill, ration card, etc.)</li>
+          </ul>
+
+          <ul class="mb-0">
+            <li>
+              Both parents or guardians must sign the declaration section before
+              submission.
+            </li>
+            <li>
+              The form must be submitted in person at the school office along
+              with required documents.
+            </li>
+            <li>
+              <strong>Note:</strong> Submission of this form does not guarantee
+              admission. Final decision rests with school authorities.
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="row" style="height: 350px">
+        <div class="col-6">Parent Signature:-</div>
+        <div class="col-6">Principal Signature:-</div>
+      </div>
+    </section>
+  </div>
+</section>
